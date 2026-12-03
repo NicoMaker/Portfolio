@@ -1,6 +1,6 @@
 import { $ } from "../../../shared/dom/selectors.js";
 import { load } from "../../../shared/utils/data.js";
-import { reveal } from "../../../shared/reveal/reveal.js";
+import { reveal } from "../../../shared/reveal/index.js";
 import { card } from "./card.js";
 import { LOAD_ERROR_HTML } from "./messages.js";
 

@@ -3,30 +3,29 @@
 
 @import url("tokens.css");
 @import url("base.css") layer(base);
-@import url("components/section-heading/section-heading.css") layer(base);
+@import url("components/section-heading/index.css") layer(base);
 
 /* layout */
-@import url("components/header/header.css") layer(layout);
-@import url("components/scroll-progress/scroll-progress.css") layer(layout);
-@import url("components/hero/hero.css") layer(layout);
-@import url("components/footer/footer.css") layer(layout);
+@import url("components/header/index.css") layer(layout);
+@import url("components/scroll-progress/index.css") layer(layout);
+@import url("components/hero/index.css") layer(layout);
+@import url("components/footer/index.css") layer(layout);
 
 /* componenti condivisi */
-@import url("components/button/button.css") layer(components);
-@import url("components/terminal/terminal.css") layer(components);
-@import url("components/reveal/reveal.css") layer(components);
+@import url("components/button/index.css") layer(components);
+@import url("components/terminal/index.css") layer(components);
+@import url("components/reveal/index.css") layer(components);
 
 /* componenti di funzionalità */
-@import url("components/hero/hero-code-panel/hero-code-panel.css")
-layer(components);
+@import url("components/hero/hero-code-panel/index.css") layer(components);
 @import url("components/curriculum/shared/card.css") layer(components);
 @import url("components/curriculum/shared/timeline.css") layer(components);
-@import url("components/curriculum/competenze/competenze.css") layer(components);
-@import url("components/contatti/contatti.css") layer(components);
-@import url("components/contatti/captcha/captcha.css") layer(components);
-@import url("components/social/social.css") layer(components);
-@import url("components/back-to-top/back-to-top.css") layer(components);
-@import url("components/loader/loader.css") layer(components);
+@import url("components/curriculum/competenze/index.css") layer(components);
+@import url("components/contatti/index.css") layer(components);
+@import url("components/contatti/captcha/index.css") layer(components);
+@import url("components/social/index.css") layer(components);
+@import url("components/back-to-top/index.css") layer(components);
+@import url("components/loader/index.css") layer(components);
 
 /* selettore lingua (fuori dai layer, come prima) */
-@import url("components/language-switcher/language-switcher.css");
+@import url("components/language-switcher/index.css");

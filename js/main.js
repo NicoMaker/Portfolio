@@ -1,5 +1,5 @@
-import { reveal } from "./shared/reveal/reveal.js";
-import { boot, hideLoader } from "./components/loader/loader.js";
+import { reveal } from "./shared/reveal/index.js";
+import { boot, hideLoader } from "./components/loader/index.js";
 import {
   initUiComponents,
   initDataComponents,

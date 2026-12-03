@@ -15,7 +15,7 @@
   --sh: 0 20px 44px -26px #0a192f55;
   --h: 68px;
   --glow: color-mix(in srgb, var(--ac) 16%, transparent);
-  /* variabili lette dal selettore lingua (language-switcher.css) */
+  /* variabili lette dal selettore lingua (language-switcher/index.css) */
   --card-bg: var(--card);
   --text-light: var(--tx);
   --shadow-md: var(--sh);
