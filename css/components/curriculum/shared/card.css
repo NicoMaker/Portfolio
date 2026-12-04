@@ -26,7 +26,13 @@
   position: absolute;
   inset: 0 0 auto;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--ac), var(--ac2), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ac),
+    var(--ac2),
+    transparent
+  );
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -53,7 +59,9 @@
   font-size: 1.15rem;
 }
 .card h4 {
-  font: 600 0.78rem "JetBrains Mono", monospace;
+  font:
+    600 0.78rem "JetBrains Mono",
+    monospace;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ac);
