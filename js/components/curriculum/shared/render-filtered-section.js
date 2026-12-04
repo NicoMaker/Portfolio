@@ -22,7 +22,9 @@ export async function renderFilteredSection({ id, json, template, filters }) {
 
     const draw = () => {
       const shown = items.filter((d) =>
-        filters.every((f, i) => !state[i].length || state[i].includes(f.get(d))),
+        filters.every(
+          (f, i) => !state[i].length || state[i].includes(f.get(d)),
+        ),
       );
       grid.innerHTML = shown.length
         ? shown.map((d) => card(template(d))).join("")

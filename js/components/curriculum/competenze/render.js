@@ -9,7 +9,9 @@ import { competenzeTemplate } from "./template.js";
  */
 export function drawSkills(box, skills, cats, selected = []) {
   box.innerHTML = skills
-    .filter((s) => !selected.length || selected.includes(categoryOf(cats, s.nome)))
+    .filter(
+      (s) => !selected.length || selected.includes(categoryOf(cats, s.nome)),
+    )
     .map((s) => card(competenzeTemplate(s, categoryOf(cats, s.nome))))
     .join("");
   bindToggles(box);
