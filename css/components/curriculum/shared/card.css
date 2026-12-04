@@ -77,16 +77,21 @@
   font-weight: 600;
 }
 .card .ico {
+  flex: none;
   align-self: flex-start;
   display: grid;
   place-items: center;
   width: 2.4rem;
   height: 2.4rem;
-  font-size: 1.3rem;
+  font-size: 1.45rem;
   color: var(--ac);
   background: var(--glow);
   border: 1px solid var(--bd);
   border-radius: 12px;
+}
+/* Il glifo Boxicons (CSS esterno, fuori dai layer) resta centrato nel riquadro */
+.card .ico .bx {
+  line-height: 1;
 }
 
 /* ---- dettagli: animazione di altezza senza JS ---- */
