@@ -2,6 +2,7 @@
   "socialLinks": [
     {
       "name": "Gmail",
+      "value": "nicola.marano02@gmail.com",
       "url": "mailto:nicola.marano02@gmail.com",
       "icon": "Icons/Gmail.png",
       "alt": "Gmail",
@@ -9,6 +10,7 @@
     },
     {
       "name": "Facebook",
+      "value": "nicola.marano.775",
       "url": "https://www.facebook.com/nicola.marano.775/",
       "icon": "Icons/facebook.png",
       "alt": "Facebook",
@@ -16,6 +18,7 @@
     },
     {
       "name": "Instagram",
+      "value": "@nicola.marano02",
       "url": "https://www.instagram.com/nicola.marano02/",
       "icon": "Icons/Instagram.png",
       "alt": "Instagram",
@@ -23,13 +26,15 @@
     },
     {
       "name": "WhatsApp",
-      "url": "https://wa.me/3337024320?text=%2A%2AInfo%20da%20Portfolio%2A%2A",
+      "value": "+39 333 702 4320",
+      "url": "https://wa.me/393337024320?text=%2A%2AInfo%20da%20Portfolio%2A%2A",
       "icon": "Icons/Whatsapp.png",
       "alt": "WhatsApp",
       "title": "WhatsApp"
     },
     {
       "name": "GitHub",
+      "value": "github.com/NicoMaker",
       "url": "https://github.com/NicoMaker",
       "icon": "Icons/Github.png",
       "alt": "GitHub",
@@ -37,6 +42,7 @@
     },
     {
       "name": "LinkedIn",
+      "value": "Nicola Marano",
       "url": "https://www.linkedin.com/in/nicola-marano-3777bb424",
       "icon": "Icons/Linkedin.png",
       "alt": "LinkedIn",
@@ -44,6 +50,7 @@
     },
     {
       "name": "Komoot",
+      "value": "Il mio profilo Komoot",
       "url": "https://www.komoot.com/it-it/user/1372754001803",
       "icon": "Icons/Koomot.png",
       "alt": "Komoot",
@@ -51,6 +58,7 @@
     },
     {
       "name": "Telefono",
+      "value": "+39 333 702 4320",
       "url": "tel:+393337024320",
       "icon": "Icons/cell.png",
       "alt": "Telefono",
@@ -58,13 +66,15 @@
     },
     {
       "name": "SMS",
+      "value": "+39 333 702 4320",
       "url": "sms:+393337024320",
       "icon": "https://cdn-icons-png.flaticon.com/512/676/676073.png",
       "alt": "SMS",
       "title": "SMS"
     },
     {
-      "name": "Qr COe",
+      "name": "QR Code",
+      "value": "Apri il QR Code",
       "url": "https://drive.google.com/file/d/1ZlG1Q7WsTXF9v9F70idfZJ8qBiVSfV_s/view?usp=drive_linkg",
       "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Qrcode_CORRETTO.svg/250px-Qrcode_CORRETTO.svg.png",
       "alt": "QR Code",

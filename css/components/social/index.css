@@ -1,25 +1,69 @@
-/* Link social */
+/* Link social: icona + nome + dato visibile */
 .social {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
-  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 0.7rem;
 }
 .social a {
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  background: #fff;
-  border-radius: 16px;
-  padding: 11px;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: var(--r);
+  color: var(--tx);
+  text-decoration: none;
   transition:
     transform 0.2s,
+    border-color 0.2s,
     box-shadow 0.2s;
 }
-.social a:hover {
-  transform: translateY(-5px) scale(1.06);
-  box-shadow: 0 14px 26px -12px var(--ac);
+.social a:hover,
+.social a:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--ac);
+  box-shadow: 0 14px 26px -16px var(--ac);
+}
+.social .ico {
+  flex: 0 0 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  background: #fff;
+  border-radius: 12px;
 }
 .social img {
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+}
+.social .info {
+  display: grid;
+  min-width: 0;
+}
+.social .info b {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mut);
+}
+.social .info span {
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .social a {
+    gap: 0.7rem;
+    padding: 0.6rem;
+  }
+  .social .ico {
+    flex-basis: 38px;
+    height: 38px;
+    padding: 6px;
+  }
+  .social .info span {
+    font-size: 0.85rem;
+  }
 }
