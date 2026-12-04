@@ -1,17 +1,15 @@
 import { reveal } from "../../../shared/reveal/index.js";
 import { card, bindToggles } from "../shared/card.js";
-import { COMPETENZE } from "./config.js";
 import { categoryOf } from "./categories.js";
 import { competenzeTemplate } from "./template.js";
 
-/** Disegna le card delle competenze della categoria scelta ("Tutte" = tutte). */
-export function drawSkills(box, skills, cats, category) {
+/**
+ * Disegna le card delle competenze delle categorie scelte.
+ * `selected` è un array di categorie: vuoto = mostra tutte.
+ */
+export function drawSkills(box, skills, cats, selected = []) {
   box.innerHTML = skills
-    .filter(
-      (s) =>
-        category === COMPETENZE.allLabel ||
-        categoryOf(cats, s.nome) === category,
-    )
+    .filter((s) => !selected.length || selected.includes(categoryOf(cats, s.nome)))
     .map((s) => card(competenzeTemplate(s, categoryOf(cats, s.nome))))
     .join("");
   bindToggles(box);

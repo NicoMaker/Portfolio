@@ -1,22 +1,17 @@
-import { $, $$ } from "../../../shared/dom/selectors.js";
+import { $ } from "../../../shared/dom/selectors.js";
+import { createChips } from "../shared/filter.js";
 import { COMPETENZE } from "./config.js";
 
 /**
- * Pulsanti di filtro per categoria: il primo parte attivo.
- * `onSelect(nomeCategoria)` viene chiamato a ogni click.
+ * Filtro per categoria con selezione multipla (vedi shared/filter.js).
+ * `names` = ["Tutte", ...categorie]; `onSelect(arrayCategorie)`, vuoto = tutte.
  */
 export function initTabs(names, onSelect) {
-  const tabsSel = COMPETENZE.selectors.tabs;
-  const tabs = $(tabsSel);
-
-  tabs.innerHTML = names
-    .map((n, i) => `<button class="${i ? "" : "on"}">${n}</button>`)
-    .join("");
-
-  tabs.onclick = (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    $$(`${tabsSel} button`).forEach((x) => x.classList.toggle("on", x === b));
-    onSelect(b.textContent);
-  };
+  const { allLabel, selectors } = COMPETENZE;
+  createChips(
+    $(selectors.tabs),
+    names.filter((n) => n !== allLabel),
+    onSelect,
+    allLabel,
+  );
 }

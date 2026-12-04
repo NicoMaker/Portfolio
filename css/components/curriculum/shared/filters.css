@@ -1,0 +1,37 @@
+/* Filtri a selezione multipla (esperienze, istruzione, competenze) */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1.8rem;
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+}
+.filter-row .tabs {
+  margin-bottom: 0;
+}
+.filter-label {
+  min-width: 4.5rem;
+  font: 600 0.8rem Inter;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+/* Tutti i filtri attivi sono colorati; i singoli (non "Tutte") hanno anche una spunta */
+.tabs button.on {
+  box-shadow: 0 8px 18px -10px var(--ac2);
+}
+.tabs button.on:not(:first-child)::before {
+  content: "✓";
+  margin-right: 0.4em;
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .filter-label {
+    flex-basis: 100%;
+  }
+}

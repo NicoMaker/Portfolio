@@ -20,8 +20,8 @@ export async function initCompetenze() {
 
   const cats = await loadCategories();
   const sorted = sortSkills(skills);
-  const draw = (category) => drawSkills(box, sorted, cats, category);
+  const draw = (selected) => drawSkills(box, sorted, cats, selected);
 
   initTabs(buildTabNames(sorted, cats), draw);
-  draw(COMPETENZE.allLabel);
+  draw([]);
 }
