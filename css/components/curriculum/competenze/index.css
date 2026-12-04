@@ -27,11 +27,22 @@
 .skills {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
 }
-.skills .card {
-  align-items: flex-start;
+.skills .card-head {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+}
+.skills .card-head h3 {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 1.05rem;
+}
+.skills .card-head .tag {
+  flex-basis: 100%;
 }
 .skills img {
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
 }

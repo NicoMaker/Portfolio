@@ -1,12 +1,13 @@
 import { ext } from "../../../shared/dom/html.js";
 import { COMPETENZE } from "./config.js";
 
-/** HTML interno della card di una competenza (logo, nome, categoria, link). */
-export const competenzeTemplate = (s, category) =>
-  [
+/** Card competenza: logo, nome, categoria in vista; descrizione a scomparsa. */
+export const competenzeTemplate = (s, category) => ({
+  head: [
     `<img loading="lazy" src="${s.immagine}" alt="" onerror="this.remove()">`,
     `<h3>${s.nome}</h3>`,
     `<span class="tag">${category}</span>`,
-    `<p>${s.descrizione || ""}</p>`,
-    `<div class="links">${ext(s.link, COMPETENZE.linkLabel)}</div>`,
-  ].join("");
+  ].join(""),
+  more: s.descrizione ? `<p>${s.descrizione}</p>` : "",
+  foot: ext(s.link, COMPETENZE.linkLabel),
+});

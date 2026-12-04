@@ -1,80 +1,191 @@
-/* Griglia, card, tag, link */
+/* Griglia + card compatta con dettagli a scomparsa */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
   gap: 1.3rem;
+  align-items: start; /* una card aperta non allunga le vicine */
 }
 .card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--card) 100%, #fff 3%),
-    var(--card)
-  );
+  background: var(--card);
   border: 1px solid var(--bd);
   border-radius: var(--r);
-  padding: 1.6rem;
+  padding: 1.35rem 1.4rem 1.1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.9rem;
   transition:
     transform 0.3s,
     border-color 0.3s,
     box-shadow 0.3s;
 }
-/* filo luminoso in alto che compare in hover */
+/* filo luminoso in alto: hover e card aperta */
 .card::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
   height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--ac),
-    var(--ac2),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, var(--ac), var(--ac2), transparent);
   opacity: 0;
   transition: opacity 0.3s;
 }
-.card:hover {
-  transform: translateY(-6px);
+.card:hover,
+.card.open {
   border-color: color-mix(in srgb, var(--ac) 55%, var(--bd));
   box-shadow: var(--sh);
 }
-.card:hover::before {
+.card:hover {
+  transform: translateY(-4px);
+}
+.card:hover::before,
+.card.open::before {
   opacity: 1;
 }
+
+/* ---- parte sempre visibile ---- */
+.card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
 .card h3 {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
+}
+.card h4 {
+  font: 600 0.78rem "JetBrains Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ac);
+  margin-bottom: 0.6rem;
 }
 .card p,
 .card li {
   color: var(--mut);
   font-size: 0.92rem;
 }
-.card ul {
-  padding-left: 1.1rem;
-  display: grid;
-  gap: 0.4rem;
-}
-.card li::marker {
-  color: var(--ac);
-}
 .card p b {
   color: var(--tx);
   font-weight: 600;
 }
+.card .ico {
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 1.3rem;
+  color: var(--ac);
+  background: var(--glow);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+}
+
+/* ---- dettagli: animazione di altezza senza JS ---- */
+.card-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: -0.9rem; /* chiusa: annulla il gap, niente spazio vuoto */
+  transition:
+    grid-template-rows 0.4s ease,
+    opacity 0.3s ease,
+    margin-top 0.4s ease;
+}
+.card-more-in {
+  overflow: hidden;
+  min-height: 0;
+  border-top: 1px dashed var(--bd);
+  padding-top: 0;
+  transition: padding-top 0.4s ease;
+}
+.card.open .card-more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0;
+}
+.card.open .card-more-in {
+  padding-top: 0.9rem;
+}
+.card ul {
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.card li::marker {
+  color: var(--ac);
+}
+
+/* ---- footer: link + pulsante, sempre visibile ---- */
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.card-foot:has(.links:empty) {
+  justify-content: flex-end;
+}
+.links {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.links a {
+  font-size: 0.82rem;
+  color: var(--ac);
+  text-decoration: none;
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9px;
+  border: 1px solid var(--bd);
+  transition: 0.2s;
+}
+.links a:hover {
+  background: var(--glow);
+  border-color: var(--ac);
+}
+.toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.38rem 0.5rem 0.38rem 0.85rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--btn);
+  color: var(--on);
+  font: 600 0.82rem Inter;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -8px var(--ac);
+}
+.toggle i {
+  font-size: 1.25rem;
+  transition: transform 0.35s;
+}
+.card.open .toggle i {
+  transform: rotate(180deg);
+}
+
+/* ---- immagini ---- */
 .card img.lg {
-  height: 56px;
+  height: 52px;
   width: auto;
   max-width: 170px;
   object-fit: contain;
   background: #fff;
   border-radius: 12px;
-  padding: 7px;
+  padding: 6px;
+  border: 1px solid var(--bd);
 }
 .card img.cover {
   aspect-ratio: 16/10;
@@ -93,6 +204,8 @@
   object-fit: cover;
   border-radius: 12px;
 }
+
+/* ---- tag ---- */
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -107,26 +220,11 @@
   color: var(--ac);
   border: 1px solid color-mix(in srgb, var(--ac) 25%, transparent);
 }
-.links {
-  display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  margin-top: auto;
-  padding-top: 0.4rem;
-}
-.links a {
-  font-size: 0.85rem;
-  color: var(--ac);
-  text-decoration: none;
-  display: inline-flex;
-  gap: 0.35rem;
-  align-items: center;
-  padding: 0.35rem 0.8rem;
-  border-radius: 9px;
-  border: 1px solid var(--bd);
-  transition: 0.2s;
-}
-.links a:hover {
-  background: var(--glow);
-  border-color: var(--ac);
+
+@media (prefers-reduced-motion: reduce) {
+  .card-more,
+  .card-more-in,
+  .toggle i {
+    transition: none;
+  }
 }

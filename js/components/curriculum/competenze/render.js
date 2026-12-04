@@ -1,5 +1,5 @@
 import { reveal } from "../../../shared/reveal/index.js";
-import { card } from "../shared/card.js";
+import { card, bindToggles } from "../shared/card.js";
 import { COMPETENZE } from "./config.js";
 import { categoryOf } from "./categories.js";
 import { competenzeTemplate } from "./template.js";
@@ -14,5 +14,6 @@ export function drawSkills(box, skills, cats, category) {
     )
     .map((s) => card(competenzeTemplate(s, categoryOf(cats, s.nome))))
     .join("");
+  bindToggles(box);
   reveal(box);
 }

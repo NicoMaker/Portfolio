@@ -1,7 +1,7 @@
 import { $ } from "../../../shared/dom/selectors.js";
 import { load } from "../../../shared/utils/data.js";
 import { reveal } from "../../../shared/reveal/index.js";
-import { card } from "./card.js";
+import { card, bindToggles } from "./card.js";
 import { LOAD_ERROR_HTML } from "./messages.js";
 
 /**
@@ -13,6 +13,7 @@ export async function renderSection({ id, json, template }) {
   try {
     const items = await load(json);
     grid.innerHTML = items.map((d) => card(template(d))).join("");
+    bindToggles(grid);
     reveal(grid);
   } catch {
     grid.innerHTML = LOAD_ERROR_HTML;
