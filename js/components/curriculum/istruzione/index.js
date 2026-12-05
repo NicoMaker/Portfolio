@@ -7,7 +7,5 @@ export const initIstruzione = () =>
   renderFilteredSection({
     ...ISTRUZIONE,
     template: istruzioneTemplate,
-    filters: [
-      { label: "Livello", get: (d) => d.livello },
-    ],
+    filters: [{ label: "Livello", get: (d) => d.livello }],
   });

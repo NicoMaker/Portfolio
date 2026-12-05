@@ -7,7 +7,5 @@ export const initEsperienze = () =>
   renderFilteredSection({
     ...ESPERIENZE,
     template: esperienzeTemplate,
-    filters: [
-      { label: "Tipo", get: (d) => d.ruolo },
-    ],
+    filters: [{ label: "Tipo", get: (d) => d.ruolo }],
   });
