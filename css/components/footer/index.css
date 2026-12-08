@@ -1,8 +1,16 @@
 /* Footer */
 footer {
-  padding: 2.2rem 0;
+  /* spazio extra in basso: il selettore lingua e il pulsante "torna su"
+     sono fissi e non devono coprire il testo */
+  padding: 2.2rem 0 calc(6rem + env(safe-area-inset-bottom));
   text-align: center;
   color: var(--mut);
   border-top: 1px solid var(--bd);
   font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  footer {
+    padding: 2rem 1rem calc(6.5rem + env(safe-area-inset-bottom));
+  }
 }
