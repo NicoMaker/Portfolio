@@ -100,7 +100,10 @@
   border-radius: 12px;
   background: var(--card);
   color: var(--tx);
-  font: 500 0.85rem "JetBrains Mono", ui-monospace, monospace;
+  font:
+    500 0.85rem "JetBrains Mono",
+    ui-monospace,
+    monospace;
   cursor: pointer;
   transition: 0.2s;
 }

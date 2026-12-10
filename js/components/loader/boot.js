@@ -2,8 +2,7 @@ import { $ } from "../../shared/dom/selectors.js";
 import { type } from "../../shared/typing/index.js";
 import { LOADER } from "./config.js";
 
-const reduced = () =>
-  matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * Avvia l'intro: la barra corre fino a `holdAt` e arriva al 100%

@@ -59,7 +59,10 @@ h2::after {
 
 /* footer in stile riga di codice */
 footer {
-  font: 0.82rem "JetBrains Mono", ui-monospace, monospace;
+  font:
+    0.82rem "JetBrains Mono",
+    ui-monospace,
+    monospace;
   background: color-mix(in srgb, var(--card) 60%, transparent);
 }
 footer p::before {

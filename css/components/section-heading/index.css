@@ -65,7 +65,10 @@ main section:not(.hero) > .container::before {
   content: "// " counter(sec, decimal-leading-zero);
   display: block;
   margin-bottom: 0.6rem;
-  font: 500 0.8rem "JetBrains Mono", ui-monospace, monospace;
+  font:
+    500 0.8rem "JetBrains Mono",
+    ui-monospace,
+    monospace;
   letter-spacing: 0.08em;
   color: var(--ac);
 }

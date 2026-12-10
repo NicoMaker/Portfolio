@@ -66,7 +66,10 @@ h2 .count {
   border: 1px solid var(--bd);
   background: var(--card);
   color: var(--mut);
-  font: 500 0.95rem "JetBrains Mono", ui-monospace, monospace;
+  font:
+    500 0.95rem "JetBrains Mono",
+    ui-monospace,
+    monospace;
   letter-spacing: 0;
 }
 h2::after {
@@ -78,7 +81,10 @@ h2::after {
   border-radius: 99px;
   background: var(--bg2);
   color: var(--mut);
-  font: 500 0.72rem "JetBrains Mono", ui-monospace, monospace;
+  font:
+    500 0.72rem "JetBrains Mono",
+    ui-monospace,
+    monospace;
 }
 .tabs button.on .num {
   background: #ffffff33;
