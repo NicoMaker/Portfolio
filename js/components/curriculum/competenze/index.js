@@ -2,7 +2,8 @@ import { $ } from "../../../shared/dom/selectors.js";
 import { LOAD_ERROR_HTML } from "../shared/messages.js";
 import { COMPETENZE } from "./config.js";
 import { loadSkills, loadCategories } from "./data.js";
-import { sortSkills, buildTabNames } from "./categories.js";
+import { sortSkills, buildTabNames, categoryOf } from "./categories.js";
+import { countBy } from "../shared/count.js";
 import { drawSkills } from "./render.js";
 import { initTabs } from "./tabs.js";
 
@@ -22,6 +23,10 @@ export async function initCompetenze() {
   const sorted = sortSkills(skills);
   const draw = (selected) => drawSkills(box, sorted, cats, selected);
 
-  initTabs(buildTabNames(sorted, cats), draw);
+  const counts = countBy(sorted, (s) => categoryOf(cats, s.nome));
+  initTabs(buildTabNames(sorted, cats), draw, {
+    ...counts,
+    all: sorted.length,
+  });
   draw([]);
 }

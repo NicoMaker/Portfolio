@@ -33,7 +33,8 @@ export function collapseSkills(box) {
     expanded = !expanded;
     apply();
     label();
-    if (!expanded) box.closest("section").scrollIntoView({ behavior: "smooth" });
+    if (!expanded)
+      box.closest("section").scrollIntoView({ behavior: "smooth" });
   });
 
   apply();

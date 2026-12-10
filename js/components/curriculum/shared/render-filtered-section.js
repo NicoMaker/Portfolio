@@ -4,6 +4,7 @@ import { reveal } from "../../../shared/reveal/index.js";
 import { card, bindToggles } from "./card.js";
 import { createChips } from "./filter.js";
 import { LOAD_ERROR_HTML } from "./messages.js";
+import { setCount, countBy } from "./count.js";
 
 const EMPTY_HTML = "<p>Nessun risultato per i filtri selezionati.</p>";
 
@@ -30,6 +31,7 @@ export async function renderFilteredSection({ id, json, template, filters }) {
         ? shown.map((d) => card(template(d))).join("")
         : EMPTY_HTML;
       bindToggles(grid);
+      setCount(id, shown.length, items.length);
       reveal(grid);
     };
 
@@ -42,10 +44,16 @@ export async function renderFilteredSection({ id, json, template, filters }) {
       row.className = "filter-row";
       row.innerHTML = `<span class="filter-label">${f.label}</span><div class="tabs"></div>`;
       bar.append(row);
-      createChips(row.querySelector(".tabs"), values, (sel) => {
-        state[i] = sel;
-        draw();
-      });
+      createChips(
+        row.querySelector(".tabs"),
+        values,
+        (sel) => {
+          state[i] = sel;
+          draw();
+        },
+        undefined,
+        { ...countBy(items, f.get), all: items.length },
+      );
     });
     if (bar.children.length) grid.before(bar);
 

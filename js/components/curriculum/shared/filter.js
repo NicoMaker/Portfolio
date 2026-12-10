@@ -2,6 +2,8 @@ import { $$ } from "../../../shared/dom/selectors.js";
 
 export const ALL_LABEL = "Tutte";
 
+const num = (n) => (n == null ? "" : `<small class="num">${n}</small>`);
+
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -11,15 +13,22 @@ const esc = (s) =>
  * - Ogni altro pulsante si attiva/disattiva; quelli attivi sono tutti colorati.
  * - Se si deseleziona tutto, torna attivo "Tutte".
  * `onChange(arrayValoriSelezionati)`: array vuoto = nessun filtro (tutto).
+ * `counts` (facoltativo): { valore: numero, all: totale } mostrati nei pulsanti.
  */
-export function createChips(container, values, onChange, allLabel = ALL_LABEL) {
+export function createChips(
+  container,
+  values,
+  onChange,
+  allLabel = ALL_LABEL,
+  counts = null,
+) {
   const selected = new Set();
   const names = [allLabel, ...values];
 
   container.innerHTML = names
     .map(
       (n, i) =>
-        `<button type="button" data-v="${esc(n)}" class="${i ? "" : "on"}" aria-pressed="${i ? "false" : "true"}">${esc(n)}</button>`,
+        `<button type="button" data-v="${esc(n)}" class="${i ? "" : "on"}" aria-pressed="${i ? "false" : "true"}">${esc(n)}${num(i ? counts?.[n] : counts?.all)}</button>`,
     )
     .join("");
 
