@@ -28,3 +28,13 @@
 #linguistiche .card-head .tag {
   justify-self: start;
 }
+
+/* Siti web: tutte le card alte uguale, riga dei link sempre in fondo
+   e con lo stesso spazio anche se un sito non ha "Visita" o "Codice" */
+#sites .grid {
+  align-items: stretch;
+}
+#sites .card-foot {
+  margin-top: auto;
+  min-height: 2.4rem;
+}
