@@ -53,3 +53,19 @@ h2::after {
   background: var(--ac);
   color: var(--on);
 }
+
+/* Numerazione stile codice sopra ogni titolo: // 01, // 02 ... */
+main {
+  counter-reset: sec;
+}
+main section:not(.hero) {
+  counter-increment: sec;
+}
+main section:not(.hero) > .container::before {
+  content: "// " counter(sec, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.6rem;
+  font: 500 0.8rem "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  color: var(--ac);
+}

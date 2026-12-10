@@ -1,0 +1,50 @@
+/* Esperienze + Istruzione: card orizzontali e compatte su schermi larghi */
+@media (min-width: 761px) {
+  #esperienze .card,
+  #istruzione .card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 1.4rem;
+    row-gap: 0.9rem;
+    padding: 1.1rem 1.3rem;
+  }
+  #esperienze .card-head:has(img.lg),
+  #istruzione .card-head:has(img.lg) {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    column-gap: 1.3rem;
+    row-gap: 0.35rem;
+    align-items: center;
+  }
+  #esperienze .card-head img.lg,
+  #istruzione .card-head img.lg {
+    grid-row: 1 / span 3;
+    width: 150px;
+    max-width: none;
+    height: 72px;
+  }
+  #esperienze .card-head,
+  #istruzione .card-head {
+    grid-area: 1 / 1;
+  }
+  #esperienze .card-foot,
+  #istruzione .card-foot {
+    grid-area: 1 / 2;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  #esperienze .card-more,
+  #istruzione .card-more {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+  #esperienze .card::after,
+  #istruzione .card::after {
+    top: 50%;
+    translate: 0 -50%;
+  }
+  #esperienze .card.open::after,
+  #istruzione .card.open::after {
+    top: 2.6rem;
+  }
+}

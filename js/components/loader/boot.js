@@ -1,4 +1,5 @@
 import { $ } from "../../shared/dom/selectors.js";
+import { type } from "../../shared/typing/index.js";
 import { LOADER } from "./config.js";
 
 const reduced = () =>
@@ -19,6 +20,7 @@ export function boot() {
   const closed = new Promise((r) => (finish = r));
 
   el.classList.remove("done");
+  type($(LOADER.selectors.terminal), LOADER.bootParts, LOADER.typeSpeed);
 
   const close = () => {
     if (done) return;

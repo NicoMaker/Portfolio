@@ -21,6 +21,8 @@
 @import url("components/curriculum/shared/card.css") layer(components);
 @import url("components/curriculum/shared/timeline.css") layer(components);
 @import url("components/curriculum/competenze/index.css") layer(components);
+@import url("components/curriculum/layout/timeline-row.css") layer(components);
+@import url("components/curriculum/layout/compact.css") layer(components);
 @import url("components/curriculum/shared/filters.css") layer(components);
 @import url("components/contatti/index.css") layer(components);
 @import url("components/contatti/captcha/index.css") layer(components);

@@ -29,6 +29,28 @@ html:has(#loader:not(.done)) {
   overflow: hidden;
 }
 
+/* identità a sinistra, terminale a destra (in colonna su mobile) */
+.intro__stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 400px);
+  align-items: center;
+  gap: clamp(28px, 6vw, 72px);
+}
+.intro__id {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.intro__term {
+  width: 100%;
+  text-align: left;
+  animation: intro-up 0.6s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.intro__term pre {
+  min-height: 7.2rem;
+  margin: 0;
+}
+
 /* avatar al centro dell'anello, logo sotto */
 .intro__orbit {
   position: relative;
@@ -120,8 +142,8 @@ html:has(#loader:not(.done)) {
   display: flex;
   align-items: center;
   gap: 12px;
-  width: min(280px, 75vw);
-  margin-top: 14px;
+  width: min(420px, 82vw);
+  margin: 26px auto 0;
   color: var(--mut);
   font: 12px "JetBrains Mono", ui-monospace, monospace;
 }
@@ -144,6 +166,45 @@ html:has(#loader:not(.done)) {
   text-align: right;
 }
 
+@media (max-width: 760px) {
+  .intro__stage {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 22px;
+  }
+  .intro__term {
+    width: min(360px, 88vw);
+  }
+  .intro__term pre {
+    min-height: 6.4rem;
+    font-size: 0.72rem;
+  }
+  .intro__orbit {
+    flex-direction: row;
+    width: auto;
+    gap: 14px;
+    margin: 0;
+  }
+  .intro__orbit::before {
+    width: 120px;
+    height: 120px;
+    inset: 0 auto auto 0;
+  }
+  .intro__avatar {
+    width: 100px;
+    height: 100px;
+    margin: 10px;
+  }
+  .intro__logo {
+    width: 64px;
+    height: 64px;
+    padding: 10px;
+    border-radius: 18px;
+  }
+  .intro__progress {
+    margin-top: 18px;
+  }
+}
 @media (max-height: 600px) {
   .loader {
     gap: 8px;

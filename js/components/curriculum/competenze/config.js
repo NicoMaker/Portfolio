@@ -13,4 +13,10 @@ export const COMPETENZE = {
   /** Categoria delle competenze non presenti in categorie.json */
   otherLabel: "Altro",
   linkLabel: "Docs",
+  /** Card visibili prima di "mostra tutte" */
+  collapse: {
+    visible: 15,
+    moreLabel: "Mostra tutte le {n} competenze",
+    lessLabel: "Mostra meno",
+  },
 };

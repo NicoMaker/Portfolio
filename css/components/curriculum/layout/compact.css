@@ -1,0 +1,30 @@
+/* Lingue + Siti web: card più compatte e ordinate */
+#linguistiche .grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+#linguistiche .card-head {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+  align-items: center;
+}
+#linguistiche .card img.flag {
+  grid-row: 1 / span 2;
+  width: 72px;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--bd);
+}
+
+/* anteprime dei siti: loghi e foto tutti interi, su fondo bianco */
+#sites .card img.cover {
+  object-fit: contain;
+  background: #fff;
+  padding: 0.6rem;
+}
+#sites .card:hover img.cover {
+  transform: none;
+}
+#linguistiche .card-head .tag {
+  justify-self: start;
+}
