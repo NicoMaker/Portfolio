@@ -1,23 +1,19 @@
-/* Configurazione del loader (animazione terminale all'avvio) */
+/* Configurazione dell'intro (avanzamento in percentuale all'avvio) */
 
 export const LOADER = {
   selectors: {
     loader: "#loader",
-    terminal: "#terminalBody",
+    bar: "#introBar",
+    num: "#introNum",
     logo: ".logo",
     heroReveal: ".hero .reveal",
   },
-  /** Righe digitate nel terminale: [classeCss, testo] */
-  bootParts: [
-    ["k", "$ "],
-    ["f", "npm run"],
-    [0, " portfolio\n"],
-    ["c", "// avvio...\n"],
-    ["s", "✔ pronto"],
-  ],
-  typeSpeed: 14,
-  /** Attesa massima (ms) del boot prima di nascondere il loader */
-  hideTimeout: 1800,
-  /** Attesa massima (ms) del boot quando si clicca sul logo */
-  replayTimeout: 2500,
+  /** Durata (ms) della corsa da 0% a 100% */
+  duration: 2600,
+  /** Durata ridotta se l'utente preferisce meno animazioni */
+  reducedDuration: 200,
+  /** Percentuale massima mostrata finché i dati non sono pronti */
+  holdAt: 0.9,
+  /** Tempo (ms) della salita della schermata prima di mostrare l'hero */
+  exitTime: 800,
 };

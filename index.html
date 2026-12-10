@@ -70,15 +70,21 @@
     </script>
   </head>
   <body>
-    <div class="loader" id="loader">
-      <img src="Icons/Logo_Scuro.jpg" alt="Nicola Marano" />
-      <div class="term">
-        <div class="bar">
-          <i></i><i></i><i></i><span>Nicola-Marano.dev</span>
-        </div>
-        <pre id="terminalBody"></pre>
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="intro__orbit">
+        <img src="Icons/Avatar.jpg" alt="" class="intro__avatar" />
+        <span class="intro__logo"
+          ><img src="Icons/Logo_Scuro.jpg" alt=""
+        /></span>
       </div>
-      <p class="mono">// caricamento portfolio</p>
+      <p class="intro__title notranslate" translate="no">
+        <span>Nicola</span> <span>Marano</span>
+      </p>
+      <p class="intro__by">// portfolio full stack</p>
+      <div class="intro__progress">
+        <span class="intro__bar"><i id="introBar"></i></span
+        ><b id="introNum">0%</b>
+      </div>
     </div>
     <div class="progress" id="progress"></div>
     <header id="top">

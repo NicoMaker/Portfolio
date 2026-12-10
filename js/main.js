@@ -6,12 +6,12 @@ import {
   initFormComponents,
 } from "./components.js";
 
-/* Sequenza di avvio: loader -> UI -> dati -> form -> fine loader */
-const bootDone = boot();
+/* Sequenza di avvio: intro -> UI -> dati -> form -> intro al 100% */
+const intro = boot();
 
 initUiComponents();
 reveal(document);
 
 await initDataComponents();
 initFormComponents();
-await hideLoader(bootDone);
+await hideLoader(intro);
