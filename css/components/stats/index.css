@@ -1,0 +1,90 @@
+/* Riquadro numeri totali sotto l'hero, in stile finestra di codice */
+.stats {
+  position: relative;
+  z-index: 1;
+  margin-top: -3rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 50px -34px #0a192f66;
+  overflow: hidden;
+}
+.stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--bd);
+  font: 0.75rem "JetBrains Mono", ui-monospace, monospace;
+  color: var(--mut);
+}
+.stats-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f56;
+}
+.stats-bar i + i {
+  background: #ffbd2e;
+}
+.stats-bar i + i + i {
+  background: #27c93f;
+}
+.stats-bar span {
+  margin-left: 0.5rem;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+.stat {
+  display: grid;
+  gap: 0.15rem;
+  padding: 1.1rem 1.2rem;
+  text-decoration: none;
+  border-right: 1px solid var(--bd);
+  transition: background 0.2s;
+}
+.stat:last-child {
+  border-right: 0;
+}
+.stat:hover {
+  background: var(--glow);
+}
+.stat i {
+  font-size: 1.2rem;
+  color: var(--ac);
+}
+.stat b {
+  font: 700 clamp(1.8rem, 4vw, 2.4rem) / 1.1 "Space Grotesk", Inter,
+    sans-serif;
+  letter-spacing: -0.03em;
+  background: var(--btn);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.stat span {
+  font: 0.75rem "JetBrains Mono", ui-monospace, monospace;
+  color: var(--mut);
+}
+@media (max-width: 640px) {
+  .stats {
+    margin-top: -1.5rem;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .stat {
+    padding: 0.9rem 0.8rem;
+    border-bottom: 1px solid var(--bd);
+  }
+  .stat:nth-child(3n) {
+    border-right: 0;
+  }
+  .stat:nth-last-child(-n + 3) {
+    border-bottom: 0;
+  }
+}

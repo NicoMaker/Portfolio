@@ -9,6 +9,7 @@ import { initHero } from "./components/hero/index.js";
 import { initCurriculum } from "./components/curriculum/index.js";
 import { initSocial } from "./components/social/index.js";
 import { initContatti } from "./components/contatti/index.js";
+import { initStats } from "./components/stats/index.js";
 
 /** Componenti che lavorano solo sul DOM già presente (immediati). */
 export function initUiComponents() {
@@ -21,7 +22,9 @@ export function initUiComponents() {
 
 /** Componenti che caricano i propri dati dai JSON. */
 export const initDataComponents = () =>
-  Promise.allSettled([initHero(), initCurriculum(), initSocial()]);
+  Promise.allSettled([initHero(), initCurriculum(), initSocial()]).then(
+    initStats,
+  );
 
 /** Componenti con form e interazione dell'utente. */
 export const initFormComponents = () => initContatti();

@@ -34,6 +34,7 @@
 @import url("components/modern/surface.css") layer(components);
 @import url("components/modern/header.css") layer(components);
 @import url("components/modern/cards.css") layer(components);
+@import url("components/stats/index.css") layer(components);
 
 /* selettore lingua (fuori dai layer, come prima) */
 @import url("components/language-switcher/index.css");

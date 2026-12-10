@@ -4,7 +4,10 @@ import { $ } from "../../../shared/dom/selectors.js";
  * Numero di elementi accanto al titolo h2 della sezione.
  * Con un filtro attivo mostra "visibili / totali" (es. 3 / 45).
  */
+export const totals = {};
+
 export function setCount(id, shown, total = shown) {
+  totals[id] = total;
   const h2 = $(`#${id} h2`);
   if (!h2) return;
   let badge = h2.querySelector(".count");
