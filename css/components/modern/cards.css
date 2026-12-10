@@ -24,16 +24,20 @@
   font-size: 0.7rem;
 }
 
-/* "Dettagli": pulsante scuro da terminale, colorato al passaggio */
+/* "Dettagli": pillola chiara nel colore del sito, piena con il gradiente
+   al passaggio del mouse e quando la card è aperta */
 .toggle {
-  background: #0a192f;
+  background: var(--glow);
+  color: var(--ac);
+  border: 1px solid color-mix(in srgb, var(--ac) 35%, transparent);
   border-radius: 99px;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-weight: 500;
+  font-weight: 600;
 }
 .toggle:hover,
 .card.open .toggle {
   background: var(--btn);
+  color: var(--on);
+  border-color: transparent;
 }
 .links a {
   border-radius: 99px;
