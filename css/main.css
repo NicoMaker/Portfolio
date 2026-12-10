@@ -30,5 +30,10 @@
 @import url("components/back-to-top/index.css") layer(components);
 @import url("components/loader/index.css") layer(components);
 
+/* veste moderna (ultima: rifinisce i componenti sopra) */
+@import url("components/modern/surface.css") layer(components);
+@import url("components/modern/header.css") layer(components);
+@import url("components/modern/cards.css") layer(components);
+
 /* selettore lingua (fuori dai layer, come prima) */
 @import url("components/language-switcher/index.css");

@@ -1,0 +1,26 @@
+/* Header sospeso a pillola (solo desktop) */
+@media (min-width: 1001px) {
+  header {
+    inset: 12px 0 auto;
+    width: min(1200px, 100% - 1.5rem);
+    margin-inline: auto;
+    border: 1px solid var(--bd);
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--card) 78%, transparent);
+    box-shadow: 0 14px 40px -28px #0a192f66;
+  }
+  header .container {
+    width: calc(100% - 2rem);
+  }
+  nav a {
+    border-radius: 99px;
+  }
+  nav a.on {
+    color: var(--on);
+    background: var(--btn);
+  }
+}
+.logo b {
+  font-family: "Space Grotesk", Inter, sans-serif;
+  letter-spacing: -0.02em;
+}

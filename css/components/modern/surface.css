@@ -1,0 +1,68 @@
+/* Veste moderna: sfondo, titoli di sezione, footer */
+
+/* aloni di colore fissi dietro a tutto, sopra la griglia tecnica */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      46rem 30rem at 92% 8%,
+      color-mix(in srgb, var(--ac2) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      40rem 28rem at 0 70%,
+      color-mix(in srgb, var(--ac) 12%, transparent),
+      transparent 70%
+    );
+}
+
+/* niente fasce alternate: sezioni separate da un filo sottile */
+section:nth-of-type(even) {
+  background: none;
+}
+main section:not(.hero) {
+  border-top: 1px solid color-mix(in srgb, var(--bd) 60%, transparent);
+}
+
+/* titolo di sezione: etichetta mono + titolo grande + icona piena */
+main section:not(.hero) > .container::before {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--ac) 30%, transparent);
+  border-radius: 99px;
+  background: var(--glow);
+  margin-bottom: 1rem;
+}
+h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: -0.035em;
+}
+h2 i {
+  color: var(--on);
+  background: var(--btn);
+  border-color: transparent;
+  box-shadow: 0 10px 24px -12px var(--ac2);
+}
+h2::after {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ac) 50%, transparent),
+    transparent
+  );
+}
+
+/* footer in stile riga di codice */
+footer {
+  font: 0.82rem "JetBrains Mono", ui-monospace, monospace;
+  background: color-mix(in srgb, var(--card) 60%, transparent);
+}
+footer p::before {
+  content: "</> ";
+  color: var(--ac);
+}
