@@ -48,7 +48,11 @@ export async function initHeroCodePanel() {
     if (!alive()) return;
     await sleep(manual ? CODE_PANEL.manualPause : CODE_PANEL.endPause);
     // con il mouse sopra il pannello il file resta fermo, per leggerlo
-    while (alive() && panel.matches(":hover") && matchMedia("(hover:hover)").matches)
+    while (
+      alive() &&
+      panel.matches(":hover") &&
+      matchMedia("(hover:hover)").matches
+    )
       await sleep(300);
     if (alive()) show(current + 1);
   }

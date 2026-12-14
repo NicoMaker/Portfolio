@@ -7,5 +7,7 @@ export const sitiWebTemplate = (d) => ({
     `<img class="cover" loading="lazy" src="${d.immagine}" alt="${d.nome}">`,
     `<h3>${d.nome}</h3>`,
   ].join(""),
-  foot: ext(d.link, LINK_LABELS.visit) + ext(d.codice, LINK_LABELS.code, "bx-link-external"),
+  foot:
+    ext(d.link, LINK_LABELS.visit) +
+    ext(d.codice, LINK_LABELS.code, "bx-link-external"),
 });
