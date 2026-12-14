@@ -5,7 +5,54 @@
 .visual .code {
   margin-top: 0;
 }
+/* schede dei file nella barra del pannello */
+.code {
+  min-width: 0;
+}
+.code .bar {
+  padding-block: 0.45rem;
+}
+.code .bar i {
+  flex: none;
+}
+.code-tabs {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.code-tabs button,
+.code-nav {
+  flex: none;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0.3rem 0.6rem;
+}
+.code-tabs button:hover,
+.code-nav:hover {
+  background: #ffffff10;
+}
+.code-tabs button[aria-selected="true"] {
+  background: #ffffff1a;
+  color: #fff;
+}
+.code-nav {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.code .bar .code-nav[data-step="-1"] {
+  margin-left: 0.3rem;
+}
 .code pre {
+  cursor: grab;
+  touch-action: pan-y;
   height: 15.5rem;
   overflow: auto;
   scrollbar-width: thin;
@@ -42,4 +89,11 @@
 .tk-punct,
 .p {
   color: #89ddff;
+}
+.code pre.dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+.code-tabs button:focus-visible {
+  outline-offset: -2px;
 }

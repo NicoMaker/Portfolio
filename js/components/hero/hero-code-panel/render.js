@@ -2,8 +2,7 @@
 const esc = (s) => s.replace(/</g, "&lt;");
 
 /** Mostra un file già completo, senza animazione (per chi riduce il movimento). */
-export function renderStatic(body, nameEl, file) {
-  nameEl.textContent = file.name;
+export function renderStatic(body, file) {
   body.innerHTML = file.lines
     .map(
       (line) =>
@@ -12,4 +11,5 @@ export function renderStatic(body, nameEl, file) {
         "</div>",
     )
     .join("");
+  body.scrollTop = 0;
 }
