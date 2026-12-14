@@ -8,8 +8,8 @@ export const list = (v) =>
       ? v.split(/\n|;/).filter(Boolean)
       : [];
 
-/** Link esterno con icona; stringa vuota se manca l'indirizzo. */
-export const ext = (h, t) =>
+/** Link esterno con icona (mondo, se non indicata); stringa vuota se manca l'indirizzo. */
+export const ext = (h, t, icon = "bx-world") =>
   h
-    ? `<a href="${h}" target="_blank" rel="noopener"><i class="bx bx-link-external"></i>${t}</a>`
+    ? `<a href="${h}" target="_blank" rel="noopener"><i class="bx ${icon}"></i>${t}</a>`
     : "";

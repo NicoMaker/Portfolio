@@ -1,11 +1,12 @@
 import { sleep } from "../../../shared/utils/timing.js";
-import { CODE_PANEL } from "./config.js";
 
 /** Scrive una riga di codice carattere per carattere. */
-async function typeLine(body, line, delay) {
+async function typeLine(body, line, delay, alive) {
+  // segue il testo solo se l'utente non è risalito a leggere
+  const follow = body.scrollHeight - body.scrollTop - body.clientHeight < 24;
   const row = document.createElement("div");
   body.append(row);
-  body.scrollTop = body.scrollHeight;
+  if (follow) body.scrollTop = body.scrollHeight;
 
   for (const token of line) {
     if (!token.v) continue;
@@ -15,29 +16,20 @@ async function typeLine(body, line, delay) {
     for (let c = 1; c <= token.v.length; c++) {
       span.textContent = token.v.slice(0, c);
       await sleep(delay);
+      if (!alive()) return;
     }
   }
 }
 
-/** Scrive un intero file nel pannello, poi aggiunge il cursore e aspetta. */
-async function typeFile({ body, nameEl, panel }, file, delay) {
+/** Scrive un intero file nel pannello; si ferma se `alive()` diventa falso. */
+export async function typeFile(body, file, delay, alive) {
   body.innerHTML = "";
-  nameEl.textContent = file.name;
-  panel.classList.toggle(
-    "compact",
-    file.lines.length > CODE_PANEL.compactAfterLines,
-  );
+  body.scrollTop = 0;
 
-  for (const line of file.lines) await typeLine(body, line, delay);
+  for (const line of file.lines) {
+    await typeLine(body, line, delay, alive);
+    if (!alive()) return;
+  }
 
   body.insertAdjacentHTML("beforeend", '<span class="caret"></span>');
-  body.scrollTop = body.scrollHeight;
-  await sleep(CODE_PANEL.endPause);
-}
-
-/** Cicla all'infinito i file del pannello, uno dopo l'altro. */
-export async function loopFiles(els, files, delay) {
-  for (let i = 0; ; i = (i + 1) % files.length) {
-    await typeFile(els, files[i], delay);
-  }
 }

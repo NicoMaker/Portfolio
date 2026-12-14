@@ -9,5 +9,5 @@ export const attestatiTemplate = (d) => ({
     d.ente ? `<span class="tag">${d.ente}</span>` : "",
   ].join(""),
   more: d.descrizione ? `<p>${d.descrizione}</p>` : "",
-  foot: ext(d.link, LINK_LABEL),
+  foot: ext(d.link, LINK_LABEL, "bx-link-external"),
 });
