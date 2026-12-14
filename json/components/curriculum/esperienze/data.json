@@ -7,6 +7,7 @@
     "attivita": [
       "Corso Git: versionamento del codice, branch, commit, merge e collaborazione su repository condivisi.",
       "Corso Typescript: tipizzazione statica, interfacce, classi e moduli.",
+      "Scrittura di codice tipizzato in TypeScript basato su tutti i tipi, interfacce, classi e moduli per la gestione dei flussi di verifica e dei controlli prima del commit.",
       "Corso su metodologie Agile e Scrum: sprint, backlog, daily e retrospettive.",
       "Lettura di documentazione tecnica e ADR (Architecture Decision Records) per comprendere l'architettura e le scelte progettuali del progetto.",
       "Affidamento di test su un programma, lavorando su un'applicazione esistente con lettura di PBI (Product Backlog Item) e altri work item su Microsoft Azure DevOps.",
@@ -39,8 +40,8 @@
       "Sviluppo di un'applicazione per la gestione dei corsi, delle ore e degli utenti utilizzando Node.js, HTML, CSS, JavaScript e SQLite.",
       "Sviluppo di un'applicazione web per la gestione delle ore lavorative dei dipendenti utilizzando Node.js, HTML, CSS, JavaScript e SQLite.",
       "Realizzazione di un'applicazione cloud-based per il caricamento e l'organizzazione di file e cartelle, con le tecnologie Node.js, HTML, CSS, JavaScript e SQLite.",
-      "Sviluppo di un'applicazione per lo scaricamento delle mail inserendo il proprio indirizzo email e la password a due fattori, utilizzando Node.js, HTML, CSS e JavaScript.",
-      "Sviluppo di un'applicazione per la visualizzazione del file system con download di file e cartelle in zip tramite le tecnologie Node.js, HTML, CSS e JavaScript.",
+      "Sviluppo di un'applicazione per lo scaricamento delle mail inserendo il proprio indirizzo email e la password a due fattori, utilizzando Node.js, HTML, CSS, JavaScript.",
+      "Sviluppo di un'applicazione per la visualizzazione del file system con download di file e cartelle in zip tramite le tecnologie Node.js, HTML, CSS, JavaScript.",
       "Sviluppo di un'applicazione web per la gestione di orari e utenti del corso ITS, realizzata con Node.js, HTML, CSS, JavaScript e SQLite.",
       "Utilizzo di WordPress e WooCommerce per la creazione e modifica di siti web aziendali e per la gestione dei dati su piattaforme e-commerce.",
       "Pubblicazione di un sito web personale con dominio personalizzato e configurazione hosting."
