@@ -6,6 +6,7 @@
     "luogo": "Buttrio (UD)",
     "attivita": [
       "Corso Git: versionamento del codice, branch, commit, merge e collaborazione su repository condivisi.",
+      "Esercitazione pratica di Git su repository condivisi con gestione del versionamento del codice, creazione e lavorazione su branch, commit, merge e pull request.",
       "Corso Typescript: tipizzazione statica, interfacce, classi e moduli.",
       "Scrittura di codice tipizzato in TypeScript basato su tutti i tipi, interfacce, classi e moduli per la gestione dei flussi di verifica e dei controlli prima del commit.",
       "Corso su metodologie Agile e Scrum: sprint, backlog, daily e retrospettive.",
