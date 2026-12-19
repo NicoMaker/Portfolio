@@ -129,11 +129,17 @@
           <a href="#sites"><i class="bx bx-laptop"></i> Siti Web</a>
           <a href="#contacts"><i class="bx bx-envelope"></i> Contatti</a>
         </nav>
-        <button id="hamburger" aria-label="Menu" aria-expanded="false">
-          <i class="bx bx-menu"></i>
+        <button
+          id="hamburger"
+          aria-label="Apri menu"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
       </div>
     </header>
+    <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
     <main>
       <section id="home" class="hero">
         <div class="container hero-grid">

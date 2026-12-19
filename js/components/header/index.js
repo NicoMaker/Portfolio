@@ -5,7 +5,7 @@ import { initMenu } from "./menu.js";
 
 /** Header: scrollspy dei link + menu mobile. */
 export function initHeader() {
-  const { links, nav, hamburger } = HEADER.selectors;
+  const { links, nav, hamburger, backdrop } = HEADER.selectors;
   initScrollSpy($$(links));
-  initMenu($(nav), $(hamburger));
+  initMenu($(nav), $(hamburger), $(backdrop));
 }
