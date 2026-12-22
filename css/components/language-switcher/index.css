@@ -49,7 +49,7 @@
 }
 
 .lang-switcher-btn.is-active {
-  background: var(--ac);
+  background: var(--ac2);
   color: #fff;
 }
 
