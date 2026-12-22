@@ -44,13 +44,13 @@
 }
 
 .lang-switcher-btn:focus-visible {
-  outline: 2px solid var(--primary, #6366f1);
+  outline: 2px solid var(--primary, #15803d);
   outline-offset: 2px;
 }
 
 .lang-switcher-btn.is-active {
-  background: var(--primary, #6366f1);
-  color: var(--text-light, #f8fafc);
+  background: var(--primary, #15803d);
+  color: #fff;
 }
 
 .lang-flag {

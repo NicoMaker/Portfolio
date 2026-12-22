@@ -16,10 +16,6 @@
     border-radius: 99px;
     padding-inline: 0.75rem;
   }
-  nav a.on {
-    color: var(--on);
-    background: var(--btn);
-  }
 }
 .logo b {
   font-family: "Space Grotesk", Inter, sans-serif;

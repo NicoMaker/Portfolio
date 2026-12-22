@@ -5,12 +5,12 @@
   --card: #ffffff;
   --tx: #0a192f;
   --mut: #4f627d;
-  --ac: #00836f;
-  --ac2: #4059e0;
-  --ac3: #b25b00;
+  --ac: #15803d;
+  --ac2: #15803d;
+  --ac3: #15803d;
   --bd: #0a192f1f;
   --r: 16px;
-  --btn: linear-gradient(120deg, #00836f, #4059e0);
+  --btn: linear-gradient(#15803d, #15803d);
   --on: #fff;
   --sh: 0 20px 44px -26px #0a192f55;
   --h: 68px;
