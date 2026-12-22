@@ -34,17 +34,39 @@ nav {
   gap: 0.15rem;
 }
 nav a {
-  padding: 0.4rem 0.75rem;
+  position: relative;
+  padding: 0.4rem 0.65rem 0.4rem 0.85rem;
   border-radius: 10px;
   text-decoration: none;
+  white-space: nowrap;
   font-size: 0.82rem;
   color: var(--mut);
   transition: 0.2s;
 }
-nav a:hover,
+/* riga verde prima della voce della sezione in cui sei */
+nav a::before {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  top: 25%;
+  bottom: 25%;
+  width: 3px;
+  border-radius: 3px;
+  background: #16a34a;
+  transform: scaleY(0);
+  transition: transform 0.25s;
+}
+nav a:hover {
+  color: var(--tx);
+  background: #0f172a0a;
+}
 nav a.on {
-  color: var(--ac);
-  background: var(--glow);
+  color: #15803d;
+  background: #16a34a14;
+  font-weight: 600;
+}
+nav a.on::before {
+  transform: scaleY(1);
 }
 
 /* Hamburger: tre linee CSS (niente icone) che diventano una X */
@@ -116,64 +138,63 @@ nav a.on {
     place-items: center;
   }
 
-  /* Il pannello scende dall'alto, da sotto l'header (curva 0.76, 0, 0.24, 1) */
+  /* Apertura: il pannello si "srotola" dall'alto (clip-path), poi entrano le voci.
+     Chiusura: le voci svaniscono subito, poi il pannello si riavvolge. */
   nav {
     position: fixed;
     top: calc(var(--h) + 12px);
     left: 0.75rem;
     right: 0.75rem;
     flex-direction: column;
-    gap: 0;
-    max-height: calc(100dvh - var(--h) - 24px);
+    gap: 2px;
+    max-height: calc(100dvh - var(--h) - 24px - 72px); /* lascia libero il selettore lingua */
     overflow-y: auto;
-    padding: 0.5rem 1.25rem 1rem;
+    padding: 0.6rem;
     background: var(--card);
     border: 1px solid var(--bd);
     border-radius: 24px;
     box-shadow: var(--sh);
-    /* parte sopra lo schermo; da chiuso non è raggiungibile con Tab */
-    transform: translateY(calc(-100% - var(--h) - 40px));
+    clip-path: inset(0 0 100% 0 round 24px);
     visibility: hidden;
     transition:
-      transform 0.6s cubic-bezier(0.76, 0, 0.24, 1),
-      visibility 0s 0.6s;
+      clip-path 0.45s cubic-bezier(0.64, 0, 0.78, 0) 0.12s,
+      visibility 0s 0.57s;
   }
   nav.open {
-    transform: none;
+    clip-path: inset(-48px round 24px);
     visibility: visible;
     transition:
-      transform 0.6s cubic-bezier(0.76, 0, 0.24, 1),
+      clip-path 0.6s cubic-bezier(0.76, 0, 0.24, 1),
       visibility 0s;
   }
 
-  /* filo luminoso che si accende sul bordo basso quando il pannello arriva */
-  nav::after {
-    content: "";
-    position: absolute;
-    inset: auto 24px 0;
-    height: 2px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--ac), var(--ac2));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.6s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  nav.open::after {
-    transform: scaleX(1);
-  }
-
   nav a {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 1rem;
-    padding: 0.75rem 1rem;
+    display: block;
+    flex-shrink: 0;
+    padding: 0.8rem 1rem 0.8rem 1.4rem;
+    border-radius: 12px;
+    color: var(--tx);
+    font: 500 1.05rem/1.3 Inter, system-ui, sans-serif;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.2s,
+      transform 0.2s;
   }
-  /* le voci arrivano una dopo l'altra, dall'alto verso il basso
-     (--i la imposta menu.js; l'animazione non tocca l'hover) */
+  nav a::before {
+    left: 0.5rem;
+    width: 4px;
+  }
+  nav a.on {
+    font-weight: 700;
+  }
   nav.open a {
-    animation: menu-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(0.22s + var(--i, 0) * 0.06s);
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.35s,
+      transform 0.4s;
+    transition-delay: calc(0.15s + var(--i, 0) * 0.035s);
   }
 
   .menu-backdrop {
@@ -182,26 +203,18 @@ nav a.on {
     inset: 0;
     z-index: 45; /* sopra "torna su" (40), sotto l'header (50): il pulsante resta visibile */
     background: rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: opacity 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s;
   }
   body.menu-open .menu-backdrop {
     opacity: 1;
     pointer-events: auto;
+    transition-delay: 0s;
   }
   body.menu-open {
     overflow: hidden;
-  }
-}
-
-@keyframes menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(-18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
