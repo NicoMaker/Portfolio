@@ -27,8 +27,7 @@ export function initMenu(nav, hamburger, backdrop) {
   nav.addEventListener("click", (e) => e.target.closest("a") && toggle(false));
   addEventListener(
     "keydown",
-    (e) =>
-      e.key === "Escape" && isOpen() && toggle(false, { returnFocus: true }),
+    (e) => e.key === "Escape" && isOpen() && toggle(false, { returnFocus: true }),
   );
   matchMedia(HEADER.desktopQuery).addEventListener(
     "change",
