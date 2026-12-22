@@ -14,6 +14,11 @@
   }
   nav a {
     border-radius: 99px;
+    padding-inline: 0.75rem;
+  }
+  /* su PC: solo verde, senza barretta */
+  nav a::before {
+    display: none;
   }
 }
 .logo b {
