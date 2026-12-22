@@ -22,15 +22,3 @@
   /* tema sempre chiaro, indipendente dal tema del sistema */
   color-scheme: light;
 }
-
-/* Verde solo sui bottoni: sfondo e decorazioni restano con i colori originali */
-.btn,
-#toTop,
-.tabs button,
-.toggle,
-.links a {
-  --ac: #15803d;
-  --ac2: #15803d;
-  --btn: linear-gradient(#15803d, #15803d);
-  --glow: color-mix(in srgb, #15803d 16%, transparent);
-}

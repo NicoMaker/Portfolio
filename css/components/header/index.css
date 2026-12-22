@@ -45,8 +45,8 @@ nav a {
 }
 nav a:hover,
 nav a.on {
-  color: #15803d;
-  background: #16a34a14;
+  color: color-mix(in srgb, var(--ac) 75%, var(--tx));
+  background: var(--glow);
   font-weight: 600;
 }
 nav a.on::before {
