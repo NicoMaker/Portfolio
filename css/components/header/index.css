@@ -131,7 +131,9 @@ nav a.on::before {
     right: 0.75rem;
     flex-direction: column;
     gap: 2px;
-    max-height: calc(100dvh - var(--h) - 24px - 72px); /* lascia libero il selettore lingua */
+    max-height: calc(
+      100dvh - var(--h) - 24px - 72px
+    ); /* lascia libero il selettore lingua */
     overflow-y: auto;
     padding: 0.6rem;
     background: var(--card);
@@ -158,7 +160,10 @@ nav a.on::before {
     padding: 0.8rem 1rem 0.8rem 1.4rem;
     border-radius: 12px;
     color: var(--tx);
-    font: 500 1.05rem/1.3 Inter, system-ui, sans-serif;
+    font:
+      500 1.05rem/1.3 Inter,
+      system-ui,
+      sans-serif;
     opacity: 0;
     transform: translateY(-10px);
     transition:
