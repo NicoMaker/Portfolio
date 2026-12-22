@@ -34,17 +34,49 @@ nav {
   gap: 0.15rem;
 }
 nav a {
-  padding: 0.4rem 0.75rem;
+  position: relative;
+  padding: 0.4rem 0.65rem 0.4rem 0.85rem;
   border-radius: 10px;
   text-decoration: none;
+  white-space: nowrap;
   font-size: 0.82rem;
   color: var(--mut);
   transition: 0.2s;
 }
-nav a:hover,
+/* riga verde prima della voce della sezione in cui sei */
+nav a::before {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  top: 25%;
+  bottom: 25%;
+  width: 3px;
+  border-radius: 3px;
+  background: #16a34a;
+  transform: scaleY(0);
+  transition: transform 0.25s;
+}
+nav a {
+  -webkit-tap-highlight-color: transparent;
+}
+/* mouse: acceso solo finché il puntatore è sopra */
+@media (hover: hover) and (pointer: fine) {
+  nav a:not(.on):hover {
+    color: var(--tx);
+    background: #0f172a0a;
+  }
+}
+/* touch: acceso solo mentre il dito preme, non resta in memoria */
+nav a:not(.on):active {
+  background: #0f172a0a;
+}
 nav a.on {
-  color: var(--ac);
-  background: var(--glow);
+  color: #15803d;
+  background: #16a34a14;
+  font-weight: 600;
+}
+nav a.on::before {
+  transform: scaleY(1);
 }
 
 /* Hamburger: tre linee CSS (niente icone) che diventano una X */
@@ -110,12 +142,6 @@ nav a.on {
   display: none;
 }
 
-/* Voci del menu: sul desktop restano solo etichetta e icona */
-nav .sub,
-.menu-foot {
-  display: none;
-}
-
 @media (max-width: 1000px) {
   #hamburger {
     display: grid;
@@ -130,10 +156,10 @@ nav .sub,
     left: 0.75rem;
     right: 0.75rem;
     flex-direction: column;
-    gap: 0;
+    gap: 2px;
     max-height: calc(100dvh - var(--h) - 24px - 72px); /* lascia libero il selettore lingua */
     overflow-y: auto;
-    padding: 0.2rem 1.25rem 1rem;
+    padding: 0.6rem;
     background: var(--card);
     border: 1px solid var(--bd);
     border-radius: 24px;
@@ -153,94 +179,32 @@ nav .sub,
   }
 
   nav a {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.3rem;
-    padding: 0.72rem 0.25rem;
-    border-radius: 0;
-    border-bottom: 1px solid var(--bd);
-    background: none;
+    display: block;
+    flex-shrink: 0;
+    padding: 0.8rem 1rem 0.8rem 1.4rem;
+    border-radius: 12px;
     color: var(--tx);
-    font: 700 1.3rem/1.1 "Space Grotesk", Inter, sans-serif;
-    letter-spacing: -0.02em;
+    font: 500 1.05rem/1.3 Inter, system-ui, sans-serif;
     opacity: 0;
-    transform: translateY(-14px);
+    transform: translateY(-10px);
     transition:
       opacity 0.2s,
-      transform 0.2s,
-      color 0.2s;
+      transform 0.2s;
   }
-  nav a i {
-    display: none; /* niente icone nel menu mobile */
-  }
-  nav a span {
-    display: inline-flex;
-    align-items: center;
-  }
-  /* barretta che si allunga davanti alla voce della sezione in cui sei */
-  nav a span::before {
-    content: "";
-    width: 0;
-    height: 6px;
-    border-radius: 6px;
-    background: var(--ac);
-    transition:
-      width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-      margin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  nav a::before {
+    left: 0.5rem;
+    width: 4px;
   }
   nav a.on {
-    background: none;
-    color: var(--ac);
-  }
-  nav a.on span::before {
-    width: 18px;
-    margin-right: 12px;
-  }
-  nav .sub {
-    display: block;
-    font: 500 0.8rem/1.3 Inter, system-ui, sans-serif;
-    letter-spacing: 0;
-    color: var(--mut);
+    font-weight: 700;
   }
   nav.open a {
     opacity: 1;
     transform: none;
     transition:
-      opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
-      color 0.2s;
-    transition-delay:
-      calc(0.2s + min(var(--i, 0), 7) * 0.05s),
-      calc(0.2s + min(var(--i, 0), 7) * 0.05s),
-      0s;
-  }
-
-  /* riga finale: contatti rapidi, così il pannello non resta "vuoto" */
-  .menu-foot {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    padding-top: 0.9rem;
-  }
-  nav .menu-foot a {
-    display: inline-flex;
-    padding: 0.55rem 1rem;
-    border: 1px solid var(--bd);
-    border-radius: 99px;
-    font: 500 0.85rem/1 Inter, system-ui, sans-serif;
-    letter-spacing: 0;
-    color: var(--tx);
-    opacity: 0;
-    transform: translateY(-14px);
-  }
-  nav.open .menu-foot a {
-    opacity: 1;
-    transform: none;
-  }
-  nav .menu-foot a:hover {
-    border-color: var(--ac);
-    color: var(--ac);
+      opacity 0.35s,
+      transform 0.4s;
+    transition-delay: calc(0.15s + var(--i, 0) * 0.035s);
   }
 
   .menu-backdrop {
