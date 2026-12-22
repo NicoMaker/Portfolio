@@ -43,33 +43,7 @@ nav a {
   color: var(--mut);
   transition: 0.2s;
 }
-/* riga verde prima della voce della sezione in cui sei */
-nav a::before {
-  content: "";
-  position: absolute;
-  left: 0.25rem;
-  top: 25%;
-  bottom: 25%;
-  width: 3px;
-  border-radius: 3px;
-  background: #16a34a;
-  transform: scaleY(0);
-  transition: transform 0.25s;
-}
-nav a {
-  -webkit-tap-highlight-color: transparent;
-}
-/* mouse: acceso solo finché il puntatore è sopra */
-@media (hover: hover) and (pointer: fine) {
-  nav a:not(.on):hover {
-    color: var(--tx);
-    background: #0f172a0a;
-  }
-}
-/* touch: acceso solo mentre il dito preme, non resta in memoria */
-nav a:not(.on):active {
-  background: #0f172a0a;
-}
+nav a:hover,
 nav a.on {
   color: #15803d;
   background: #16a34a14;
