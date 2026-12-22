@@ -110,7 +110,7 @@ nav a.on {
   display: none;
 }
 
-/* Voci del menu: sul desktop restano solo etichetta e icona */
+/* Voci del menu: sul desktop resta solo l'etichetta */
 nav .sub,
 .menu-foot {
   display: none;
@@ -170,9 +170,6 @@ nav .sub,
       opacity 0.2s,
       transform 0.2s,
       color 0.2s;
-  }
-  nav a i {
-    display: none; /* niente icone nel menu mobile */
   }
   nav a span {
     display: inline-flex;
